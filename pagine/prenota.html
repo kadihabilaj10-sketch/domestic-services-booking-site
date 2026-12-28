@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prenota - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix
+      </a>
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#" class="text-gray-600" onclick="navigateTo('home')">Home</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+        <div id="auth-buttons">
+          <a href="login.html" class="navbar-btn">Accedi</a>
+        </div>
+        <div id="user-menu" class="hidden">
+          <span id="user-name" class="text-gray-600 mr-2"></span>
+          <a href="#" onclick="logout()" class="text-sm text-red-600 hover:text-red-700">Esci</a>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+  <div class="navbar-menu hidden" id="mobile-menu">
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('home')">Home</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+    <div id="mobile-auth-buttons" class="border-t border-gray-200 mt-3 pt-3">
+      <a href="login.html" class="block py-3 navbar-btn w-full text-center">Accedi</a>
+    </div>
+    <div id="mobile-user-menu" class="hidden border-t border-gray-200 mt-3 pt-3">
+      <span id="mobile-user-name" class="block py-2 text-gray-600"></span>
+      <a href="#" onclick="logout()" class="block py-2 text-sm text-red-600 hover:text-red-700">Esci</a>
+    </div>
+  </div>
+  <section class="section" data-page="prenota">
+    <div class="max-w-5xl mx-auto">
+      <nav class="flex items-center justify-between mb-6">
+        <a href="../index.html" class="flex items-center gap-2 text-gray-600 hover:text-gray-900">
+          <span>‹</span> Torna alla home
+        </a>
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span class="px-2 py-1 rounded-full text-xs font-medium bg-indigo-100 text-indigo-600">1. Scegli orario</span>
+          <span class="px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">2. Riepilogo</span>
+        </div>
+      </nav>
+      <div id="step-1" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+            <span>📅</span> Scegli giorno e orario
+          </h2>
+          <p class="text-sm text-gray-500">Servizio: Idraulico • Professionista: Idraulico Rapido Srl</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div>
+            <div class="calendar-container">
+              <div class="calendar-header">
+                <div class="calendar-title">Disponibilità per oggi</div>
+                <div class="calendar-legend">
+                  <div class="legend-item"><span class="legend-dot available"></span> Libero</div>
+                  <div class="legend-item"><span class="legend-dot booked"></span> Occupato</div>
+                </div>
+              </div>
+              <div class="slots-grid" id="prenota-slots"></div>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold text-gray-800 mb-3">Slot disponibili</h3>
+              <div id="slot-list"></div>
+            </div>
+            <div id="prenota-error" class="form-error"></div>
+          </div>
+        </div>
+      </div>
+      <div id="step-2" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+            <span>📍</span> Dettagli intervento
+          </h2>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
+                  <span>🕐</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800">Riparazione idraulica</h3>
+                  <p class="text-sm text-gray-600" id="prenota-data">Data e ora</p>
+                  <p class="text-sm text-gray-600">Durata: 60 min</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
+                  <span>📍</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-800">Indirizzo intervento</h3>
+                  <p class="text-sm text-gray-600">Milano</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-medium text-gray-600">Via e numero civico</label>
+                  <input type="text" id="prenota-indirizzo" placeholder="Via Roma 12" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-medium text-gray-600">CAP</label>
+                  <input type="text" id="prenota-cap" placeholder="20100" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 mt-4">
+                <label class="text-xs font-medium text-gray-600">Città</label>
+                <input type="text" id="prenota-citta" placeholder="Milano" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+              </div>
+              <div class="flex flex-col gap-1.5 mt-4">
+                <label class="text-xs font-medium text-gray-600">Note cliente (opzionale)</label>
+                <textarea id="prenota-note" rows="3" placeholder="Note per il professionista..." class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+              </div>
+            </div>
+            <div id="prenota-step2-error" class="form-error"></div>
+          </div>
+          <div class="bg-indigo-900 rounded-2xl p-6 text-white">
+            <h3 class="font-bold text-xl mb-4">Riepilogo costo</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-300">Riparazione idraulica</span>
+                <span class="font-medium">45€</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-300">Durata</span>
+                <span class="font-medium">60 min</span>
+              </div>
+              <div class="flex justify-between text-sm border-t border-gray-700 pt-3">
+                <span class="text-gray-300">Totale</span>
+                <span class="font-bold text-xl" id="prenota-totale">45€</span>
+              </div>
+            </div>
+            <div class="mt-6 text-xs text-gray-400">Il pagamento avviene online tramite Stripe.</div>
+            <button id="prenota-btn" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+              <span>Prenota e paga</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix</div>
+      <p class="footer-text">Piattaforma prenotazione servizi domestici &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+  <script>
+    let selectedSlot = null;
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('prenota-slots');
+      const list = document.getElementById('slot-list');
+      const hours = [9, 10, 11, 12, 14, 15, 16, 17];
+      hours.forEach((h, i) => {
+        const isAvailable = i % 3 !== 0;
+        const timeStr = h.toString().padStart(2,'0') + ':00';
+        const slot = document.createElement('div');
+        slot.className = 'slot ' + (isAvailable ? 'available' : 'booked');
+        slot.innerHTML = '<span class="slot-time">' + timeStr + '</span><span class="slot-end">' + (h+1).toString().padStart(2,'0') + ':00</span>';
+        if (isAvailable) {
+          slot.onclick = () => {
+            document.querySelectorAll('#prenota-slots .slot').forEach(s => s.classList.remove('ring-2', 'ring-indigo-500'));
+            slot.classList.add('ring-2', 'ring-indigo-500');
+            selectedSlot = { start: timeStr, end: (h+1).toString().padStart(2,'0') + ':00' };
+            updateSlotList();
+          };
+        }
+        grid.appendChild(slot);
+        if (isAvailable) {
+          const item = document.createElement('div');
+          item.className = 'slot available cursor-pointer hover:bg-green-100 border border-green-200 rounded-lg p-3 text-center transition-colors';
+          item.innerHTML = '<span class="slot-time font-semibold text-gray-800 block">' + timeStr + '</span><span class="slot-end text-xs text-gray-500">' + (h+1).toString().padStart(2,'0') + ':00</span>';
+          item.onclick = () => {
+            document.querySelectorAll('#slot-list .slot').forEach(s => s.classList.remove('ring-2', 'ring-indigo-500'));
+            item.classList.add('ring-2', 'ring-indigo-500');
+            selectedSlot = { start: timeStr, end: (h+1).toString().padStart(2,'0') + ':00' };
+            updateGridSelection();
+          };
+          list.appendChild(item);
+        }
+      });
+      function updateSlotList() {
+        document.querySelectorAll('#slot-list .slot').forEach(s => s.classList.remove('ring-2', 'ring-indigo-500'));
+        if (selectedSlot) {
+          document.querySelectorAll('#slot-list .slot').forEach(item => {
+            if (item.querySelector('.slot-time').textContent === selectedSlot.start) {
+              item.classList.add('ring-2', 'ring-indigo-500');
+            }
+          });
+        }
+      }
+      function updateGridSelection() {
+        document.querySelectorAll('#prenota-slots .slot').forEach(s => s.classList.remove('ring-2', 'ring-indigo-500'));
+        if (selectedSlot) {
+          document.querySelectorAll('#prenota-slots .slot').forEach(s => {
+            if (s.querySelector('.slot-time').textContent === selectedSlot.start) {
+              s.classList.add('ring-2', 'ring-indigo-500');
+            }
+          });
+        }
+      }
+      document.getElementById('prenota-btn').onclick = () => {
+        if (!selectedSlot) {
+          document.getElementById('prenota-step2-error').classList.add('show');
+          document.getElementById('prenota-step2-error').textContent = 'Seleziona un orario disponibile.';
+          return;
+        }
+        const indirizzo = document.getElementById('prenota-indirizzo').value;
+        const cap = document.getElementById('prenota-cap').value;
+        const citta = document.getElementById('prenota-citta').value;
+        if (!indirizzo || !cap || !citta) {
+          document.getElementById('prenota-step2-error').classList.add('show');
+          document.getElementById('prenota-step2-error').textContent = 'Compila indirizzo, CAP e città.';
+          return;
+        }
+        const booking = {
+          id: 'booking-' + Date.now(),
+          client_id: state.user ? state.user.id : 'demo-client',
+          professional_id: 'p1',
+          client_name: state.user ? (state.user.first_name + ' ' + state.user.last_name) : 'Cliente Demo',
+          service_id: 'idraulico',
+          start_time: new Date().toISOString(),
+          address: indirizzo,
+          city: citta,
+          zip_code: cap,
+          total_amount: 45,
+          status: 'pending',
+          payment_status: 'unpaid',
+          client_notes: document.getElementById('prenota-note').value
+        };
+        MOCK_DATA.bookings.push(booking);
+        localStorage.setItem('last_booking_id', booking.id);
+        navigateTo('prenotazione-confermata');
+      };
+    });
+  </script>
+</body>
+</html>
