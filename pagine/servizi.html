@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servizi - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix
+      </a>
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#" class="text-gray-600" onclick="navigateTo('home')">Home</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+        <div id="auth-buttons">
+          <a href="login.html" class="navbar-btn">Accedi</a>
+        </div>
+        <div id="user-menu" class="hidden">
+          <span id="user-name" class="text-gray-600 mr-2"></span>
+          <a href="#" onclick="logout()" class="text-sm text-red-600 hover:text-red-700">Esci</a>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+  <div class="navbar-menu hidden" id="mobile-menu">
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('home')">Home</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+    <div id="mobile-auth-buttons" class="border-t border-gray-200 mt-3 pt-3">
+      <a href="login.html" class="block py-3 navbar-btn w-full text-center">Accedi</a>
+    </div>
+    <div id="mobile-user-menu" class="hidden border-t border-gray-200 mt-3 pt-3">
+      <span id="mobile-user-name" class="block py-2 text-gray-600"></span>
+      <a href="#" onclick="logout()" class="block py-2 text-sm text-red-600 hover:text-red-700">Esci</a>
+    </div>
+  </div>
+  <section class="section" data-page="servizi">
+    <div class="container">
+      <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <a href="../index.html" class="text-gray-600 hover:text-gray-900">Home</a>
+        <span>/</span>
+        <span class="text-gray-900 font-medium">Servizi</span>
+      </nav>
+      <h1 class="section-title">I nostri servizi</h1>
+      <p class="section-subtitle">Scegli la categoria di intervento di cui hai bisogno</p>
+      <div class="services-list" id="services-list"></div>
+      <div class="mt-8 text-center">
+        <p class="text-gray-500">Non trovi il servizio che cerchi? <a href="contatti.html" class="text-indigo-600 font-medium">Contattaci</a></p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix</div>
+      <p class="footer-text">Piattaforma prenotazione servizi domestici &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+</body>
+</html>
