@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Professionista - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix Pro
+      </a>
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#" class="text-gray-600" onclick="navigateTo('home')">Home</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+        <div id="auth-buttons">
+          <a href="login.html" class="navbar-btn">Accedi</a>
+        </div>
+        <div id="user-menu" class="hidden">
+          <span id="user-name" class="text-gray-600 mr-2"></span>
+          <a href="#" onclick="logout()" class="text-sm text-red-600 hover:text-red-700">Esci</a>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+  <div class="navbar-menu hidden" id="mobile-menu">
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('home')">Home</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+    <div id="mobile-auth-buttons" class="border-t border-gray-200 mt-3 pt-3">
+      <a href="login.html" class="block py-3 navbar-btn w-full text-center">Accedi</a>
+    </div>
+    <div id="mobile-user-menu" class="hidden border-t border-gray-200 mt-3 pt-3">
+      <span id="mobile-user-name" class="block py-2 text-gray-600"></span>
+      <a href="#" onclick="logout()" class="block py-2 text-sm text-red-600 hover:text-red-700">Esci</a>
+    </div>
+  </div>
+  <section class="section" data-page="area-professionista">
+    <div class="container">
+      <div class="area-header">
+        <div>
+          <h1 class="area-title">Gestione prenotazioni</h1>
+          <p class="area-subtitle">Accetta o rifiuta gli interventi richiesti</p>
+        </div>
+      </div>
+      <div class="filters mb-6">
+        <button class="filter-btn active" onclick="filterProfBookings('all')">Tutte</button>
+        <button class="filter-btn" onclick="filterProfBookings('pending')">Da accettare</button>
+        <button class="filter-btn" onclick="filterProfBookings('confirmed')">Confermate</button>
+        <button class="filter-btn" onclick="filterProfBookings('completed')">Completate</button>
+      </div>
+      <div id="professionista-bookings"></div>
+      <div class="mt-12 bg-indigo-900 rounded-2xl p-8 text-white">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Aggiorna disponibilità</h3>
+            <p class="text-indigo-200 text-sm">
+              Imposta orari lavorativi (es. Lun–Ven 09:00–18:00), pausa pranzo e giorni bloccati.<br>
+              Le modifiche non influenzano le prenotazioni già confermate.
+            </p>
+          </div>
+          <button class="btn btn-primary">Gestisci calendario</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix Pro</div>
+      <p class="footer-text">Area dedicata ai professionisti &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+  <script>
+    function filterProfBookings(status) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
