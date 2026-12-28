@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professionista - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix
+      </a>
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#" class="text-gray-600" onclick="navigateTo('home')">Home</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+        <div id="auth-buttons">
+          <a href="login.html" class="navbar-btn">Accedi</a>
+        </div>
+        <div id="user-menu" class="hidden">
+          <span id="user-name" class="text-gray-600 mr-2"></span>
+          <a href="#" onclick="logout()" class="text-sm text-red-600 hover:text-red-700">Esci</a>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+  <div class="navbar-menu hidden" id="mobile-menu">
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('home')">Home</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-professionista')">Area Professionista</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+    <div id="mobile-auth-buttons" class="border-t border-gray-200 mt-3 pt-3">
+      <a href="login.html" class="block py-3 navbar-btn w-full text-center">Accedi</a>
+    </div>
+    <div id="mobile-user-menu" class="hidden border-t border-gray-200 mt-3 pt-3">
+      <span id="mobile-user-name" class="block py-2 text-gray-600"></span>
+      <a href="#" onclick="logout()" class="block py-2 text-sm text-red-600 hover:text-red-700">Esci</a>
+    </div>
+  </div>
+  <section class="section" data-page="professionista">
+    <div class="container">
+      <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <a href="../index.html" class="text-gray-600 hover:text-gray-900">Home</a>
+        <span>/</span>
+        <a href="servizi.html" class="text-gray-600 hover:text-gray-900">Servizi</a>
+        <span>/</span>
+        <span class="text-gray-900 font-medium">Professionista</span>
+      </nav>
+      <div class="relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-lg mb-6">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800" alt="Professionista" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-white/90 text-indigo-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Idraulico</span>
+              <span class="text-white text-xs bg-black/50 px-2 py-1 rounded">8 anni esperienza</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">Idraulico Rapido Srl</h1>
+            <div class="flex items-center gap-1 text-yellow-400">
+              <span>★★★★☆</span>
+              <span class="text-white text-sm ml-1">4.8 (32 recensioni)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Descrizione</h2>
+            <p class="text-gray-600 leading-relaxed">
+              Specialista in riparazioni idrauliche, sostituzione rubinetti, disotturazioni e installazioni sanitari. Interventi rapidi e professionali.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Tariffe e orari</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600">Tariffa oraria</span>
+                <span class="font-bold text-indigo-600">45€/h</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600">Orari lavorativi</span>
+                <span class="text-gray-600">Lun–Ven 09:00–18:00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600">Pausa pranzo</span>
+                <span class="text-gray-600">13:00–14:00</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600">Fuso orario</span>
+                <span class="text-gray-600">Europe/Rome</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Disponibilità</h2>
+            <div class="calendar-container">
+              <div class="calendar-header">
+                <div class="calendar-title">Scegli giorno e orario</div>
+                <div class="calendar-legend">
+                  <div class="legend-item"><span class="legend-dot available"></span> Libero</div>
+                  <div class="legend-item"><span class="legend-dot booked"></span> Occupato</div>
+                </div>
+              </div>
+              <div class="slots-grid" id="slots-grid"></div>
+            </div>
+          </div>
+          <div class="bg-indigo-50 rounded-xl p-6 border border-indigo-200">
+            <h3 class="font-bold text-indigo-900 mb-3">Prenota ora</h3>
+            <p class="text-indigo-700 text-sm mb-4">
+              Seleziona un orario disponibile dal calendario per procedere con la prenotazione.
+            </p>
+            <button class="btn btn-primary btn-full" onclick="navigateTo('prenota')">Seleziona servizio e orario</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mt-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Contatta</h2>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-indigo-600">📞</span>
+            <div>
+              <p class="font-medium text-gray-800">+39 02 1234 567</p>
+              <p class="text-sm text-gray-500">Chiama per informazioni</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-indigo-600">✉</span>
+            <div>
+              <p class="font-medium text-gray-800">info@idraulicorapido.it</p>
+              <p class="text-sm text-gray-500">Scrivi per preventivi</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-indigo-600">📍</span>
+            <div>
+              <p class="font-medium text-gray-800">Milano, 20100</p>
+              <p class="text-sm text-gray-500">Zona operativa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix</div>
+      <p class="footer-text">Piattaforma prenotazione servizi domestici &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('slots-grid');
+      const hours = [9, 10, 11, 12, 14, 15, 16, 17];
+      hours.forEach((h, i) => {
+        const slot = document.createElement('div');
+        const isAvailable = i % 3 !== 0;
+        slot.className = 'slot ' + (isAvailable ? 'available' : 'booked');
+        slot.innerHTML = '<span class="slot-time">' + h.toString().padStart(2,'0') + ':00</span><span class="slot-end">' + (h+1).toString().padStart(2,'0') + ':00</span>';
+        if (isAvailable) {
+          slot.onclick = () => {
+            document.querySelectorAll('.slot').forEach(s => s.classList.remove('ring-2', 'ring-indigo-500'));
+            slot.classList.add('ring-2', 'ring-indigo-500');
+          };
+        }
+        grid.appendChild(slot);
+      });
+    });
+  </script>
+</body>
+</html>
