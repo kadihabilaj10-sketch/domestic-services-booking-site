@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrazione Cliente - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix
+      </a>
+      <a href="../index.html" class="text-gray-600 hover:text-gray-900 text-sm">Torna alla home</a>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <div class="form-card" style="max-width: 500px; margin: 0 auto;">
+        <div class="text-center mb-6">
+          <div class="bg-indigo-600 text-white p-3 rounded-lg inline-block">U</div>
+          <h2 class="form-title mt-4">Registrati</h2>
+          <p class="form-subtitle">Crea il tuo account cliente</p>
+        </div>
+        <form id="register-client-form" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Nome</label>
+              <input type="text" id="reg-first-name" placeholder="Mario" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cognome</label>
+              <input type="text" id="reg-last-name" placeholder="Rossi" class="form-input" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="reg-email" placeholder="mario.rossi@email.it" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefono</label>
+            <input type="tel" id="reg-phone" placeholder="+39 333 1234567" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="reg-password" placeholder="••••••••" class="form-input" required minlength="8">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Città</label>
+            <input type="text" id="reg-city" placeholder="Milano" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CAP</label>
+            <input type="text" id="reg-zip" placeholder="20100" class="form-input">
+          </div>
+          <div id="reg-client-error" class="form-error"></div>
+          <button type="submit" class="btn btn-primary btn-full">Crea account cliente</button>
+        </form>
+        <p class="mt-6 text-center text-sm text-gray-600">
+          Hai già un account? <a href="login.html" class="text-indigo-600 hover:text-indigo-500 font-medium">Accedi</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix</div>
+      <p class="footer-text">Piattaforma prenotazione servizi domestici &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('register-client-form').onsubmit = (e) => {
+      e.preventDefault();
+      const user = {
+        id: 'user-demo-' + Date.now(),
+        email: document.getElementById('reg-email').value,
+        role: 'client',
+        first_name: document.getElementById('reg-first-name').value,
+        last_name: document.getElementById('reg-last-name').value,
+        phone: document.getElementById('reg-phone').value,
+        city: document.getElementById('reg-city').value,
+        zip_code: document.getElementById('reg-zip').value
+      };
+      if (!user.email || !user.first_name || !user.last_name) {
+        document.getElementById('reg-client-error').classList.add('show');
+        document.getElementById('reg-client-error').textContent = 'Compila nome, cognome ed email.';
+        return;
+      }
+      login(user);
+      navigateTo('area-cliente');
+    };
+  </script>
+</body>
+</html>
