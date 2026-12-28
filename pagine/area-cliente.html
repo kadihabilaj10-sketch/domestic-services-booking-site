@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Cliente - HomeFix</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-brand-icon">H</div>
+        HomeFix
+      </a>
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#" class="text-gray-600" onclick="navigateTo('home')">Home</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+        <a href="#" class="text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+        <div id="auth-buttons">
+          <a href="login.html" class="navbar-btn">Accedi</a>
+        </div>
+        <div id="user-menu" class="hidden">
+          <span id="user-name" class="text-gray-600 mr-2"></span>
+          <a href="#" onclick="logout()" class="text-sm text-red-600 hover:text-red-700">Esci</a>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+  <div class="navbar-menu hidden" id="mobile-menu">
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('home')">Home</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('servizi')">Servizi</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('area-cliente')">Area Cliente</a>
+    <a href="#" class="block py-3 text-gray-600" onclick="navigateTo('contatti')">Contatti</a>
+    <div id="mobile-auth-buttons" class="border-t border-gray-200 mt-3 pt-3">
+      <a href="login.html" class="block py-3 navbar-btn w-full text-center">Accedi</a>
+    </div>
+    <div id="mobile-user-menu" class="hidden border-t border-gray-200 mt-3 pt-3">
+      <span id="mobile-user-name" class="block py-2 text-gray-600"></span>
+      <a href="#" onclick="logout()" class="block py-2 text-sm text-red-600 hover:text-red-700">Esci</a>
+    </div>
+  </div>
+  <section class="section" data-page="area-cliente">
+    <div class="container">
+      <div class="area-header">
+        <div>
+          <h1 class="area-title">Le mie prenotazioni</h1>
+          <p class="area-subtitle">Gestisci i tuoi interventi domestici</p>
+        </div>
+      </div>
+      <div class="filters mb-6">
+        <button class="filter-btn active" onclick="filterBookings('all')">Tutte</button>
+        <button class="filter-btn" onclick="filterBookings('pending')">In attesa</button>
+        <button class="filter-btn" onclick="filterBookings('confirmed')">Confermate</button>
+        <button class="filter-btn" onclick="filterBookings('completed')">Completate</button>
+        <button class="filter-btn" onclick="filterBookings('cancelled')">Annullate</button>
+      </div>
+      <div id="cliente-bookings"></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">HomeFix</div>
+      <p class="footer-text">Piattaforma prenotazione servizi domestici &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="../js/app.js"></script>
+  <script>
+    function filterBookings(status) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
